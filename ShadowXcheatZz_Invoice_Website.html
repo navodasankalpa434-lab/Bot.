@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShadowXcheatZz Invoice</title>
+<style>
+:root{--g:#39ff14;--bg:#050805;--card:#0d120d;--line:#214821;--muted:#9aa69a}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at top,#102510,#050805 48%);color:#f4fff4;font-family:Arial,sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:24px}.brand{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.logo{font-size:30px;font-weight:900;letter-spacing:1px;color:var(--g)} .sub{color:#b8c5b8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:rgba(13,18,13,.96);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 0 25px #000}
+h2{font-size:16px;margin:0 0 14px;color:var(--g);text-transform:uppercase;letter-spacing:1px}
+label{display:block;color:#b8c5b8;font-size:12px;margin:10px 0 6px}input,select{width:100%;padding:12px;border:1px solid #294d29;border-radius:10px;background:#070b07;color:#fff;outline:none}input:focus,select:focus{border-color:var(--g)}
+.items{grid-column:1/-1}.item{display:grid;grid-template-columns:2fr 1fr 1.5fr 1fr 46px;gap:10px;align-items:end;padding:12px 0;border-bottom:1px solid #172717}.item:last-child{border-bottom:0}.remove{height:44px;border:1px solid #5a2424;background:#1b0a0a;color:#ff7777;border-radius:10px;cursor:pointer}
+.add{margin-top:12px;border:1px dashed var(--g);background:#071007;color:var(--g);padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:700}
+.receipt{display:flex;gap:10px;align-items:center;margin-top:12px}.plus{width:44px;height:44px;border-radius:50%;border:1px solid var(--g);background:#071007;color:var(--g);font-size:25px;cursor:pointer}
+.preview{background:#fff;color:#111;border-radius:14px;padding:24px;grid-column:1/-1}.phead{display:flex;justify-content:space-between;border-bottom:2px solid #111;padding-bottom:14px}.pbrand{font-size:25px;font-weight:900}.green{color:#129b0d}
+table{width:100%;border-collapse:collapse;margin-top:18px}th,td{text-align:left;padding:10px;border-bottom:1px solid #ddd}th{text-transform:uppercase;font-size:11px}.right{text-align:right}
+.total{font-size:20px;font-weight:900}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.btn{padding:12px 18px;border:0;border-radius:10px;background:var(--g);color:#031003;font-weight:900;cursor:pointer}.btn.alt{background:#162016;color:#fff;border:1px solid #355635}
+small{color:var(--muted)}.hidden{display:none}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.items,.preview{grid-column:auto}.item{grid-template-columns:1fr 1fr}.remove{grid-column:2}.brand{align-items:flex-start;gap:10px;flex-direction:column}}
+@media print{body{background:#fff;color:#111}.wrap{max-width:none;padding:0}.brand,.grid>.card,.actions,.receipt{display:none!important}.preview{box-shadow:none;padding:0;display:block!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div><div class="logo">ShadowXcheatZz</div><div class="sub">Professional Invoice • Reseller</div></div><div id="dateTop"></div></div>
+  <div class="grid">
+    <div class="card">
+      <h2>Customer</h2>
+      <label>Customer Number</label><input id="customer" placeholder="+94...">
+      <label>Invoice Date</label><input id="date" type="date">
+      <label>Payment Method</label>
+      <select id="method"><option value="Bank">Bank</option><option value="Ez Cash">Ez Cash</option></select>
+    </div>
+    <div class="card">
+      <h2>Contact</h2>
+      <div><b>WhatsApp:</b> +94 76 675 8678</div>
+      <div style="margin-top:8px"><b>Telegram:</b> @ShadowXcheatZz</div>
+      <div style="margin-top:8px"><b>Ez Cash:</b> 0766758678</div>
+      <small style="display:block;margin-top:12px">Ez Cash adjustment is -Rs.20 from the paid amount; item price stays unchanged.</small>
+    </div>
+    <div class="card items">
+      <h2>Products</h2><div id="items"></div><button class="add" onclick="addItem()">＋ Add Product</button>
+      <div class="receipt"><button class="plus" onclick="document.getElementById('receipt').click()">＋</button><div><b>Add Receipt</b><br><small>Attach a receipt image to this invoice.</small></div><input id="receipt" class="hidden" type="file" accept="image/*" onchange="showReceipt(this)"></div>
+      <div id="receiptName" style="margin-top:8px;color:var(--g)"></div>
+    </div>
+    <div class="preview" id="invoice">
+      <div class="phead"><div><div class="pbrand">ShadowXcheatZz</div><div>INVOICE</div></div><div class="right">Date: <span id="pdate"></span><br>Customer: <span id="pcustomer"></span></div></div>
+      <table><thead><tr><th>Product</th><th>Key</th><th>Key Time</th><th class="right">Price</th></tr></thead><tbody id="ptable"></tbody></table>
+      <div style="margin-top:14px" class="right">Subtotal: Rs. <span id="subtotal">0.00</span></div>
+      <div class="right" id="feeLine">Ez Cash adjustment: Rs. 0.00</div>
+      <div class="right total">Paid Price: Rs. <span id="paid">0.00</span></div>
+      <div class="right" style="margin-top:6px">Payment: <b id="pmethod">Bank</b></div>
+      <div style="margin-top:22px;font-size:12px;color:#555">WhatsApp +94 76 675 8678 • Telegram @ShadowXcheatZz</div>
+    </div>
+  </div>
+  <div class="actions"><button class="btn" onclick="window.print()">Download / Save PDF</button><button class="btn alt" onclick="downloadImage()">Save Screenshot</button><button class="btn alt" onclick="clearAll()">Clear</button></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const today=new Date().toISOString().slice(0,10); $('date').value=today;
+$('dateTop').textContent=today; $('pdate').textContent=today; $('method').addEventListener('change',calc);
+$('customer').addEventListener('input',calc); $('date').addEventListener('input',calc);
+function addItem(v={}){const d=document.createElement('div');d.className='item';d.innerHTML=
+`<div><label>Product Name</label><input class="name" placeholder="Product name" value="${v.name||''}" oninput="calc()"></div>
+<div><label>Price (Rs.)</label><input class="price" type="number" min="0" step="0.01" placeholder="0" value="${v.price||''}" oninput="calc()"></div>
+<div><label>Product Key</label><input class="key" placeholder="KEY-XXXX" value="${v.key||''}" oninput="calc()"></div>
+<div><label>Key Time</label><input class="time" placeholder="31 Days / 1 Hour" value="${v.time||''}" oninput="calc()"></div>
+<button class="remove" onclick="this.parentElement.remove();calc()">×</button>`;$('items').appendChild(d);calc()}
+function calc(){
+ let rows=[...document.querySelectorAll('.item')],sub=0; $('ptable').innerHTML='';
+ rows.forEach(r=>{let n=r.querySelector('.name').value||'-',p=Number(r.querySelector('.price').value)||0,k=r.querySelector('.key').value||'-',t=r.querySelector('.time').value||'-';sub+=p;let tr=document.createElement('tr');tr.innerHTML=`<td>${esc(n)}</td><td>${esc(k)}</td><td>${esc(t)}</td><td class="right">Rs. ${p.toFixed(2)}</td>`;$('ptable').appendChild(tr)});
+ let ez=$('method').value==='Ez Cash', adj=ez?-20:0, paid=Math.max(0,sub+adj);
+ $('subtotal').textContent=sub.toFixed(2);$('paid').textContent=paid.toFixed(2);$('feeLine').textContent=ez?'Ez Cash adjustment: Rs. -20.00':'Payment adjustment: Rs. 0.00';$('pmethod').textContent=$('method').value;$('pcustomer').textContent=$('customer').value||'-';$('pdate').textContent=$('date').value||today;$('dateTop').textContent=$('date').value||today;
+}
+function esc(s){return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function showReceipt(x){$('receiptName').textContent=x.files[0]?`Receipt added: ${x.files[0].name}`:''}
+async function downloadImage(){if(!window.html2canvas){alert('Screenshot library is loading. Please tap again.');return}let c=await html2canvas($('invoice'),{scale:2,backgroundColor:'#fff'});let a=document.createElement('a');a.download='ShadowXcheatZz-Invoice.png';a.href=c.toDataURL('image/png');a.click()}
+function clearAll(){$('items').innerHTML='';$('customer').value='';$('receiptName').textContent='';addItem()}
+addItem();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</body></html>
